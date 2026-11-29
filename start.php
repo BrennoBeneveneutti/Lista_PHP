@@ -9,8 +9,8 @@ if (isset($_POST["usuario"], $_POST["senha"])) {
     $senha = $_POST["senha"];
 
     if ($usuario === $usuarioCorreto && $senha === $senhaCorreta) {
+        session_regenerate_id(true);
         $_SESSION["usuario"] = $usuario;
-        $_SESSION["senha"] = $senha;
         header("Location: home.php");
         exit;
     }
